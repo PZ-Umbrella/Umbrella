@@ -494,6 +494,9 @@ function ISMoveableSpriteProps:isFreeTile(_square) end
 ---@return boolean
 function ISMoveableSpriteProps:isSquareAtTopOfStairs(_square) end
 
+---@return boolean
+function ISMoveableSpriteProps:isThumpableLightSource(_item) end
+
 ---@param _spriteGrid IsoSpriteGrid
 ---@param _x number
 ---@param _y number

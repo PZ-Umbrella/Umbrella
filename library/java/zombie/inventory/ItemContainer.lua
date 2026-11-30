@@ -796,6 +796,9 @@ function __ItemContainer:getEffectiveCapacity(chr) end
 ---@return InventoryItem
 function __ItemContainer:getFirst(predicate) end
 
+---@return InventoryItem
+function __ItemContainer:getFirstActiveHotbarRadio() end
+
 ---@param type string
 ---@return InventoryItem
 function __ItemContainer:getFirstAvailableFluidContainer(type) end
@@ -910,10 +913,17 @@ function __ItemContainer:getFreeCapacity(chr) end
 ---@return string
 function __ItemContainer:getFreezerPosition() end
 
+---@param index integer
+---@return InventoryItem
+function __ItemContainer:getItem(index) end
+
 ---@deprecated
 ---@param id integer
 ---@return InventoryItem
 function __ItemContainer:getItemById(id) end
+
+---@return integer
+function __ItemContainer:getItemCount() end
 
 ---@param type string
 ---@return integer
@@ -1322,6 +1332,10 @@ function __ItemContainer:getUsesRecurse(predicate) end
 function __ItemContainer:getUsesType(type) end
 
 ---@param type string
+---@return integer
+function __ItemContainer:getUsesTypeRecurse(type) end
+
+---@param type ItemKey
 ---@return integer
 function __ItemContainer:getUsesTypeRecurse(type) end
 

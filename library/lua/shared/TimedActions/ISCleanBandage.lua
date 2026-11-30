@@ -6,7 +6,7 @@
 ---@field result string
 ---@field sound integer?
 ---@field waterObject IsoObject
-ISCleanBandage = ISBaseTimedAction:derive("ISCleanBandage")
+ISCleanBandage = {}
 ISCleanBandage.Type = "ISCleanBandage"
 
 ---@return boolean

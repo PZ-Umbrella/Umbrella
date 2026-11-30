@@ -1,6 +1,6 @@
 ---@meta _
 
----@class ScriptType: Enum<ScriptType>
+---@class ScriptType: Enum<ScriptType>, IDebugTypeCategoryEntry
 local __ScriptType = {}
 
 ---@return string
@@ -18,10 +18,16 @@ function __ScriptType:hasFlags(flags) end
 function __ScriptType:isCritical() end
 
 ---@return boolean
+function __ScriptType:isLogEnabled() end
+
+---@return boolean
 function __ScriptType:isTemplate() end
 
 ---@return boolean
 function __ScriptType:isVerbose() end
+
+---@param enable boolean
+function __ScriptType:setLogEnabled(enable) end
 
 ---@param b boolean
 function __ScriptType:setVerbose(b) end

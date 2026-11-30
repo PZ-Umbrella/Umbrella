@@ -115,6 +115,8 @@ function __CharacterSoundEmitter:triggerCue(handle) end
 
 function __CharacterSoundEmitter:unregister() end
 
+function __CharacterSoundEmitter:updatePositionsOnly() end
+
 CharacterSoundEmitter = {}
 
 ---@param chr IsoGameCharacter

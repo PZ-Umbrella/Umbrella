@@ -8,7 +8,7 @@
 ---@field item InventoryItem
 ---@field jobType string
 ---@field vehiclePart VehiclePart
-ISFixVehiclePartAction = ISBaseTimedAction:derive("ISFixVehiclePartAction")
+ISFixVehiclePartAction = {}
 ISFixVehiclePartAction.Type = "ISFixVehiclePartAction"
 
 ---@return boolean

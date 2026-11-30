@@ -98,6 +98,8 @@ function __DummyCharacterSoundEmitter:tick() end
 
 function __DummyCharacterSoundEmitter:unregister() end
 
+function __DummyCharacterSoundEmitter:updatePositionsOnly() end
+
 DummyCharacterSoundEmitter = {}
 
 ---@param chr IsoGameCharacter

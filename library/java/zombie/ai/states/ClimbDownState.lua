@@ -51,9 +51,6 @@ ClimbDownState.CLIMBING_LADDER = nil
 ---@type number
 ClimbDownState.CLIMBING_LADDER_SPEED_START_TOP = nil
 
----@type State.Param<ClimbState.LadderDirection>
-ClimbDownState.DIRECTION = nil
-
 ---@type string
 ClimbDownState.LADDER_MOVE_DOWN = nil
 

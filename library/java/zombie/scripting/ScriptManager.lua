@@ -18,8 +18,7 @@ function __ScriptManager:Load() end
 
 ---@param loadMode ScriptLoadMode
 ---@param filename string
----@param bLoadJar boolean
-function __ScriptManager:LoadFile(loadMode, filename, bLoadJar) end
+function __ScriptManager:LoadFile(loadMode, filename) end
 
 function __ScriptManager:LoadedAfterLua() end
 
@@ -412,10 +411,6 @@ ScriptManager.VanillaID = nil
 ---@type ScriptManager
 ScriptManager.instance = nil
 
----@param type ScriptType
----@param enable boolean
-function ScriptManager.EnableDebug(type, enable) end
-
 ---@return string
 function ScriptManager.getCurrentLoadFileAbsPath() end
 
@@ -428,10 +423,6 @@ function ScriptManager.getCurrentLoadFileName() end
 ---@param name string
 ---@return string
 function ScriptManager.getItemName(name) end
-
----@param type ScriptType
----@return boolean
-function ScriptManager.isDebugEnabled(type) end
 
 ---@param type ScriptType
 ---@param msg string

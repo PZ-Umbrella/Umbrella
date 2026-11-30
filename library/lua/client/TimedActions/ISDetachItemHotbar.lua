@@ -20,6 +20,8 @@ function ISDetachItemHotbar:isValid() end
 
 function ISDetachItemHotbar:perform() end
 
+function ISDetachItemHotbar:playDetachSound() end
+
 function ISDetachItemHotbar:start() end
 
 function ISDetachItemHotbar:stop() end

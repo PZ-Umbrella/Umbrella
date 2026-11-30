@@ -36,6 +36,9 @@ KeybindId.BUILDING_UI = nil
 KeybindId.CANCEL_ACTION = nil
 
 ---@type KeybindId
+KeybindId.CHAMBER_ROUND = nil
+
+---@type KeybindId
 KeybindId.CRAFTING_UI = nil
 
 ---@type KeybindId
@@ -214,9 +217,6 @@ KeybindId.TOGGLE_MOVABLE_PANEL_MODE = nil
 
 ---@type KeybindId
 KeybindId.TOGGLE_MUSIC = nil
-
----@type KeybindId
-KeybindId.TOGGLE_OLD_RENDERER = nil
 
 ---@type KeybindId
 KeybindId.TOGGLE_SAFETY = nil

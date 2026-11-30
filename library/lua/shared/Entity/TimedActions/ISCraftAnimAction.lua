@@ -1,7 +1,7 @@
 ---@meta
 
 ---@class ISCraftAnimAction : ISBaseTimedAction
-ISCraftAnimAction = ISBaseTimedAction:derive("ISCraftAnimAction")
+ISCraftAnimAction = {}
 ISCraftAnimAction.Type = "ISCraftAnimAction"
 
 ---@return number

@@ -8,13 +8,6 @@ local __IsoCell = {}
 ---@param inBuilding IsoBuilding
 function __IsoCell:AddUniqueToBuildingList(buildings, inBuilding) end
 
----@param sqThis IsoGridSquare
----@param x integer
----@param y integer
----@param zz integer
----@param playerIndex integer
-function __IsoCell:CalculateVertColoursForTile(sqThis, x, y, zz, playerIndex) end
-
 ---@param square IsoGridSquare
 ---@param playerIndex integer
 ---@return boolean
@@ -40,13 +33,6 @@ function __IsoCell:DistanceFromSupport(x, y, z) end
 ---@return boolean
 function __IsoCell:DoBuilding(player, bRender) end
 
----@param playerSquare IsoGridSquare
----@param square IsoGridSquare
----@param playerIndex integer
----@param currentTimeMillis integer
----@return boolean
-function __IsoCell:DoesSquareHaveValidCutaways(playerSquare, square, playerIndex, currentTimeMillis) end
-
 ---@param xx integer
 ---@param yy integer
 ---@param zz integer
@@ -56,11 +42,6 @@ function __IsoCell:EnsureSurroundNotNull(xx, yy, zz) end
 ---@param square IsoGridSquare
 ---@param bRightOfSquare boolean
 function __IsoCell:GetBuildingsInFrontOfCharacter(buildings, square, bRightOfSquare) end
-
----@param square IsoGridSquare
----@param filter IsoGridOcclusionData.OcclusionFilter
----@return ArrayList<IsoBuilding>
-function __IsoCell:GetBuildingsInFrontOfMustSeeSquare(square, filter) end
 
 ---@return integer
 function __IsoCell:GetEffectivePlayerRoomId() end
@@ -79,15 +60,6 @@ function __IsoCell:GetSquaresAroundPlayerSquare(player, square, outGridSquaresTo
 ---@param sq IsoGridSquare
 ---@return boolean
 function __IsoCell:IsBehindStuff(sq) end
-
----@param square IsoGridSquare
----@return boolean
-function __IsoCell:IsCollapsibleBuildingSquare(square) end
-
----@param square IsoGridSquare
----@param currentTimeMillis integer
----@return boolean
-function __IsoCell:IsCutawaySquare(square, currentTimeMillis) end
 
 ---@param playerIndex integer
 ---@return boolean
@@ -126,15 +98,6 @@ function __IsoCell:ProcessSpottedRooms() end
 
 ---@param obj IsoMovingObject
 function __IsoCell:Remove(obj) end
-
----@param zza integer
-function __IsoCell:RenderFloorShading(zza) end
-
----@param zza integer
-function __IsoCell:RenderSnow(zza) end
-
----@param MaxHeight integer
-function __IsoCell:RenderTiles(MaxHeight) end
 
 ---@return boolean
 function __IsoCell:SetCutawayRoomsForPlayer() end
@@ -210,12 +173,6 @@ function __IsoCell:checkHaveRoof(x, y) end
 ---@param playerIndex integer
 function __IsoCell:clearCacheGridSquare(playerIndex) end
 
----@param def BuildingDef
----@param sq IsoGridSquare
----@param pl IsoGridSquare
----@return boolean
-function __IsoCell:collapsibleBuildingSquareAlgorithm(def, sq, pl) end
-
 ---@param x integer
 ---@param y integer
 ---@param z integer
@@ -224,10 +181,6 @@ function __IsoCell:collapsibleBuildingSquareAlgorithm(def, sq, pl) end
 function __IsoCell:createNewGridSquare(x, y, z, recalcAll) end
 
 function __IsoCell:drawStencilMask() end
-
----@param perPlayerRender IsoCell.PerPlayerRender
----@param playerIndex integer
-function __IsoCell:flattenAnyFoliage(perPlayerRender, playerIndex) end
 
 ---@return Set<IsoMovingObject>
 function __IsoCell:getAddList() end
@@ -257,6 +210,11 @@ function __IsoCell:getChunk(wx, wy) end
 ---@param z integer
 ---@return IsoChunk
 function __IsoCell:getChunkForGridSquare(x, y, z) end
+
+---@param wx integer
+---@param wy integer
+---@return boolean
+function __IsoCell:getChunkIsCorrupt(wx, wy) end
 
 ---@param pl integer
 ---@return IsoChunkMap
@@ -378,10 +336,6 @@ function __IsoCell:getMinY() end
 ---@return integer # the minZ
 function __IsoCell:getMinZ() end
 
----@param playerIndex integer
----@return IsoZombie
-function __IsoCell:getNearestVisibleZombie(playerIndex) end
-
 ---@param RemoteID integer
 ---@return IsoSurvivor
 function __IsoCell:getNetworkPlayer(RemoteID) end
@@ -397,10 +351,6 @@ function __IsoCell:getObjectListForLua() end
 ---@param z number
 ---@return IsoGridSquare
 function __IsoCell:getOrCreateGridSquare(x, y, z) end
-
----@param playerIndex integer
----@return IsoCell.PerPlayerRender
-function __IsoCell:getPerPlayerRenderAt(playerIndex) end
 
 ---@return Set<IsoObject>
 function __IsoCell:getProcessIsoObjectRemove() end
@@ -516,6 +466,14 @@ function __IsoCell:isInStencil(sx, sy) end
 ---@return boolean
 function __IsoCell:isNull(x, y, z) end
 
+---@param player IsoPlayer
+---@return boolean
+function __IsoCell:isPlayerBuildDragModeActive(player) end
+
+---@param player integer
+---@return boolean
+function __IsoCell:isPlayerBuildDragModeActive(player) end
+
 ---@return boolean # the safeToAdd
 function __IsoCell:isSafeToAdd() end
 
@@ -543,16 +501,8 @@ function __IsoCell:removeLamppost(light) end
 
 function __IsoCell:render() end
 
----@param perPlayerRender IsoCell.PerPlayerRender
----@param maxHeight integer
-function __IsoCell:renderDebugLighting(perPlayerRender, maxHeight) end
-
 ---@param playerIndex integer
 function __IsoCell:renderDebugPhysics(playerIndex) end
-
-function __IsoCell:renderRain() end
-
-function __IsoCell:renderShadows() end
 
 ---@deprecated
 ---@param chr IsoGameCharacter
@@ -670,9 +620,6 @@ IsoCell.ISOANGLEFACTOR = nil
 ---@type ArrayList<IsoGridSquare>
 IsoCell.MinusFloorCharacters = nil
 
----@type number
-IsoCell.NEARESTZOMBIEDISTSQRMAX = nil
-
 ---@type integer
 IsoCell.RTF_MinusFloorCharacters = nil
 
@@ -700,20 +647,11 @@ IsoCell.SolidFloor = nil
 ---@type ArrayList<IsoGridSquare>
 IsoCell.VegetationCorpses = nil
 
----@type integer
-IsoCell.ZOMBIESCANBUDGET = nil
-
 ---@type Shader
 IsoCell.floorRenderShader = nil
 
----@type ArrayList<IsoGridSquare>
-IsoCell.gridStack = nil
-
 ---@type integer
 IsoCell.maxHeight = nil
-
----@type kahlua.Array<IsoCell.PerPlayerRender>
-IsoCell.perPlayerRender = nil
 
 ---@type Shader
 IsoCell.wallRenderShader = nil

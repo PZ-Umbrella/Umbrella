@@ -3,8 +3,14 @@
 ---@class CheatType: Enum<CheatType>
 local __CheatType = {}
 
+---@return Capability
+function __CheatType:getRequiredSelfCapability() end
+
 ---@return string
 function __CheatType:getTooltip() end
+
+---@return boolean
+function __CheatType:isSetOnGrant() end
 
 CheatType = {}
 

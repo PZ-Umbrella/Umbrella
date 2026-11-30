@@ -168,3 +168,18 @@ function __ISFirearmRadialMenu_CRack:invoke() end
 ---@param frm ISFirearmRadialMenu
 ---@return ISFirearmRadialMenu.CRack
 function __ISFirearmRadialMenu_CRack:new(frm) end
+
+---@class ISFirearmRadialMenu.CChamberRound : ISFirearmRadialMenu.BaseCommand
+local __ISFirearmRadialMenu_CChamberRound = ISFirearmRadialMenu.BaseCommand:derive("CChamberRound")
+__ISFirearmRadialMenu_CChamberRound.Type = "CChamberRound"
+
+function __ISFirearmRadialMenu_CChamberRound:fillMenu(menu, weapon) end
+
+---@return boolean
+function __ISFirearmRadialMenu_CChamberRound:hasBullets(weapon) end
+
+function __ISFirearmRadialMenu_CChamberRound:invoke() end
+
+---@param frm ISFirearmRadialMenu
+---@return ISFirearmRadialMenu.CChamberRound
+function __ISFirearmRadialMenu_CChamberRound:new(frm) end

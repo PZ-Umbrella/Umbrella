@@ -454,6 +454,17 @@ function __IsoGridSquare:SetGLightLevel(val) end
 ---@param val integer
 function __IsoGridSquare:SetRLightLevel(val) end
 
+---@param itemKey ItemKey
+---@return InventoryItem
+function __IsoGridSquare:SpawnWorldInventoryItem(itemKey) end
+
+---@param itemKey ItemKey
+---@param x number
+---@param y number
+---@param height number
+---@return InventoryItem
+function __IsoGridSquare:SpawnWorldInventoryItem(itemKey, x, y, height) end
+
 ---@param itemType string
 ---@param x number
 ---@param y number
@@ -484,9 +495,6 @@ function __IsoGridSquare:SpawnWorldInventoryItem(itemType, x, y, height, autoAge
 ---@return InventoryItem
 function __IsoGridSquare:SpawnWorldInventoryItem(item, x, y, height, transmit) end
 
----@deprecated
-function __IsoGridSquare:StartFire() end
-
 ---@return boolean
 function __IsoGridSquare:TreatAsSolidFloor() end
 
@@ -495,9 +503,13 @@ function __IsoGridSquare:addAshes() end
 ---@return IsoBrokenGlass
 function __IsoGridSquare:addBrokenGlass() end
 
+---@deprecated
 ---@param body IsoDeadBody
 ---@param bRemote boolean
 function __IsoGridSquare:addCorpse(body, bRemote) end
+
+---@param body IsoDeadBody
+function __IsoGridSquare:addCorpse(body) end
 
 ---@return IsoDeadBody
 function __IsoGridSquare:addCorpse() end
@@ -505,9 +517,6 @@ function __IsoGridSquare:addCorpse() end
 ---@param isSkeleton boolean
 ---@return IsoDeadBody
 function __IsoGridSquare:addCorpse(isSkeleton) end
-
----@param chr IsoGameCharacter
-function __IsoGridSquare:addDeferredCharacter(chr) end
 
 function __IsoGridSquare:addFloodLights() end
 
@@ -797,9 +806,6 @@ function __IsoGridSquare:getDeadBody() end
 
 ---@return List<IsoDeadBody>
 function __IsoGridSquare:getDeadBodys() end
-
----@return ArrayList<IsoGameCharacter> # the DeferedCharacters
-function __IsoGridSquare:getDeferedCharacters() end
 
 ---@return DeviceData
 function __IsoGridSquare:getDeviceData() end
@@ -1880,6 +1886,18 @@ function __IsoGridSquare:isNorthOf(other) end
 function __IsoGridSquare:isNotBlocked(bCountOtherCharacters) end
 
 ---@return boolean
+function __IsoGridSquare:isOnEastEdgeOfChunk() end
+
+---@return boolean
+function __IsoGridSquare:isOnNorthEdgeOfChunk() end
+
+---@return boolean
+function __IsoGridSquare:isOnSouthEdgeOfChunk() end
+
+---@return boolean
+function __IsoGridSquare:isOnWestEdgeOfChunk() end
+
+---@return boolean
 function __IsoGridSquare:isOutside() end
 
 ---@return boolean
@@ -2032,6 +2050,10 @@ function __IsoGridSquare:isWindowBlockedTo(other) end
 ---@return boolean
 function __IsoGridSquare:isWindowBlockedTo(other, getSquare) end
 
+---@param facingDirection GridSquareEdgeFacingDirection
+---@return boolean
+function __IsoGridSquare:isWindowFrame(facingDirection) end
+
 ---@param obj IsoObject
 ---@param north boolean
 ---@return boolean
@@ -2115,43 +2137,9 @@ function __IsoGridSquare:removeWorldObject(object) end
 ---@param doBlendFunc boolean
 function __IsoGridSquare:renderCharacters(maxZ, deadRender, doBlendFunc) end
 
----@param maxZ integer
-function __IsoGridSquare:renderDeferredCharacters(maxZ) end
-
 ---@param playerIndex integer
 ---@param lightInfo ColorInfo
 function __IsoGridSquare:renderFishSplash(playerIndex, lightInfo) end
-
----@param floorShader Shader
----@return integer
-function __IsoGridSquare:renderFloor(floorShader) end
-
----@param maxZ integer
----@param doSE boolean
----@param vegitationRender boolean
----@param cutawaySelf integer
----@param cutawayN integer
----@param cutawayS integer
----@param cutawayW integer
----@param cutawayE integer
----@param wallRenderShader Shader
----@return boolean
-function __IsoGridSquare:renderMinusFloor(
-	maxZ,
-	doSE,
-	vegitationRender,
-	cutawaySelf,
-	cutawayN,
-	cutawayS,
-	cutawayW,
-	cutawayE,
-	wallRenderShader
-)
-end
-
----@param playerIndex integer
----@param lightInfo ColorInfo
-function __IsoGridSquare:renderRainSplash(playerIndex, lightInfo) end
 
 ---@param playerIndex integer
 ---@param lightInfo ColorInfo
@@ -2425,6 +2413,9 @@ function __IsoGridSquare:tryAddCorpseToWorld(item, x, y, isVisible) end
 
 ---@param tilePropertyKey string
 function __IsoGridSquare:unset(tilePropertyKey) end
+
+---@param startIndex integer
+function __IsoGridSquare:updateEntityIds(startIndex) end
 
 ---@generic Param
 ---@param param Param

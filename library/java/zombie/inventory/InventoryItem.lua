@@ -91,6 +91,8 @@ function __InventoryItem:addExtraItem(key) end
 ---@param type string
 function __InventoryItem:addExtraItem(type) end
 
+function __InventoryItem:addToProcessItems() end
+
 ---@return boolean
 function __InventoryItem:allowRandomTint() end
 
@@ -229,6 +231,9 @@ function __InventoryItem:getAnimalFeedType() end
 
 ---@return AnimalTracks
 function __InventoryItem:getAnimalTracks() end
+
+---@return string
+function __InventoryItem:getAttachSound() end
 
 ---@return integer
 function __InventoryItem:getAttachedSlot() end
@@ -406,6 +411,9 @@ function __InventoryItem:getDeadBodyObject() end
 function __InventoryItem:getDescription() end
 
 ---@return string
+function __InventoryItem:getDetachSound() end
+
+---@return string
 function __InventoryItem:getDigType() end
 
 ---@param bodyPartType BloodBodyPartType
@@ -447,6 +455,9 @@ function __InventoryItem:getEquipParent() end
 
 ---@return string
 function __InventoryItem:getEquipSound() end
+
+---@return IsoGameCharacter
+function __InventoryItem:getEquipWornOrHotbarParent() end
 
 ---@return number
 function __InventoryItem:getEquippedWeight() end
@@ -1247,6 +1258,9 @@ function __InventoryItem:isNoRecipes(player) end
 ---@return boolean
 function __InventoryItem:isOnGroundOnSquare(square) end
 
+---@return boolean
+function __InventoryItem:isOnGroundOrInAContainer() end
+
 ---@param square IsoGridSquare
 ---@return boolean
 function __InventoryItem:isOnGroundOrInsideBagOnSquare(square) end
@@ -1348,6 +1362,8 @@ function __InventoryItem:reduceHeadCondition() end
 
 ---@param limiter SoundInstanceLimiter
 function __InventoryItem:registerWithSoundLimiter(limiter) end
+
+function __InventoryItem:removeFromProcessItems() end
 
 ---@param character IsoGameCharacter
 function __InventoryItem:researchRecipes(character) end

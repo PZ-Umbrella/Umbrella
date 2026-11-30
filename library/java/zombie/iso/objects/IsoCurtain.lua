@@ -20,6 +20,9 @@ function __IsoCurtain:ToggleDoorSilent() end
 ---@return boolean
 function __IsoCurtain:canInteractWith(chr) end
 
+---@return IsoSprite
+function __IsoCurtain:getCurtainSprite() end
+
 ---@param pos Vector2
 ---@return Vector2
 function __IsoCurtain:getFacingPosition(pos) end

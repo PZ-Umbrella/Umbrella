@@ -37,6 +37,12 @@ function __DebugType:getLogSeverity() end
 ---@return DebugLogStream
 function __DebugType:getLogStream() end
 
+---@return DebugType
+function __DebugType:getOrWith() end
+
+---@return IDebugTypeCategory<any>
+function __DebugType:getSubCategory() end
+
 ---@return boolean
 function __DebugType:isEnabled() end
 
@@ -44,9 +50,21 @@ function __DebugType:isEnabled() end
 ---@return boolean
 function __DebugType:isEnabled(logSeverity) end
 
----@param rhs string
+---@param logSeverity LogSeverity
 ---@return boolean
-function __DebugType:isName(rhs) end
+function __DebugType:isLogToARFEnabled(logSeverity) end
+
+---@param logSeverity LogSeverity
+---@return boolean
+function __DebugType:isLogToLogFilesEnabled(logSeverity) end
+
+---@param logSeverity LogSeverity
+---@return boolean
+function __DebugType:isLogToOutEnabled(logSeverity) end
+
+---@param entry IDebugTypeCategoryEntry
+---@return boolean
+function __DebugType:isSubEnabled(entry) end
 
 ---@param formatNoParams any
 function __DebugType:noise(formatNoParams) end
@@ -150,6 +168,9 @@ function __DebugType:routedWrite(backTraceOffset, logSeverity, logText) end
 
 ---@param newSeverity LogSeverity
 function __DebugType:setLogSeverity(newSeverity) end
+
+---@param orWith DebugType
+function __DebugType:setOrWith(orWith) end
 
 ---@param formatNoParams any
 function __DebugType:trace(formatNoParams) end
@@ -287,6 +308,9 @@ DebugType.General = nil
 DebugType.Grapple = nil
 
 ---@type DebugType
+DebugType.Helicopter = nil
+
+---@type DebugType
 DebugType.ISUI = nil
 
 ---@type DebugType
@@ -380,9 +404,6 @@ DebugType.Statistic = nil
 DebugType.Translation = nil
 
 ---@type DebugType
-DebugType.UnitTest = nil
-
----@type DebugType
 DebugType.Vehicle = nil
 
 ---@type DebugType
@@ -408,6 +429,11 @@ DebugType.Zombie = nil
 
 ---@type DebugType
 DebugType.Zone = nil
+
+---@generic E: IDebugTypeCategoryEntry
+---@param entryClass Class<E>
+---@return DebugType
+function DebugType.getCategoryEntryParentDebugType(entryClass) end
 
 ---@param name string
 ---@return DebugType

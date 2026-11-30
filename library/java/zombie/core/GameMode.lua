@@ -24,10 +24,16 @@ GameMode = {}
 GameMode.APOCALYPSE = nil
 
 ---@type GameMode
+GameMode.A_REALLY_CDDA = nil
+
+---@type GameMode
 GameMode.CHALLENGES = nil
 
 ---@type GameMode
 GameMode.EXTINCTION = nil
+
+---@type GameMode
+GameMode.IN_THE_WOODS = nil
 
 ---@type GameMode
 GameMode.MULTIPLAYER = nil
@@ -40,6 +46,9 @@ GameMode.RISING = nil
 
 ---@type GameMode
 GameMode.SANDBOX = nil
+
+---@type GameMode
+GameMode.THE_BUNKER = nil
 
 ---@type GameMode
 GameMode.TOP_OF_THE_WORLD = nil

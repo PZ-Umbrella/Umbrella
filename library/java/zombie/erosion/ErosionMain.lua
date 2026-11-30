@@ -34,8 +34,6 @@ function __ErosionMain:receiveState(bb) end
 ---@param bb ByteBufferWriter
 function __ErosionMain:sendState(bb) end
 
-function __ErosionMain:snowCheck() end
-
 function __ErosionMain:start() end
 
 ErosionMain = {}

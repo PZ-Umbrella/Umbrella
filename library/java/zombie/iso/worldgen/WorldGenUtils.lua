@@ -47,10 +47,6 @@ function __WorldGenUtils:getFiles(basePath) end
 ---@return integer
 function __WorldGenUtils:getFilesNum() end
 
----@param clazzStr string
----@param fieldName string
-function __WorldGenUtils:getTimerKept(clazzStr, fieldName) end
-
 ---@param trace StackTraceElement
 ---@return string
 function __WorldGenUtils:methodName(trace) end
@@ -60,15 +56,6 @@ function __WorldGenUtils:methodName(trace) end
 ---@param args kahlua.Array<string>
 ---@return string
 function __WorldGenUtils:methodsCall(header, depth, args) end
-
----@param clazzStr string
-function __WorldGenUtils:resetTimers(clazzStr) end
-
----@param clazzStr string
-function __WorldGenUtils:showTimers(clazzStr) end
-
----@param clazzStr string
-function __WorldGenUtils:showTimersTotal(clazzStr) end
 
 WorldGenUtils = {}
 

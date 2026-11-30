@@ -40,6 +40,10 @@ function __AmbientStreamManager:checkHaveElectricity() end
 ---@param room RoomDef
 function __AmbientStreamManager:doAlarm(room) end
 
+---@param room RoomDef
+---@param forced boolean
+function __AmbientStreamManager:doAlarm(room, forced) end
+
 function __AmbientStreamManager:doGunEvent() end
 
 function __AmbientStreamManager:doOneShotAmbients() end

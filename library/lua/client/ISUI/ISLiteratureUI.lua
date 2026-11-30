@@ -37,6 +37,10 @@ ISLiteratureUI.miscRecipes = {
 		tooltip = "Tooltip_Recipe_Generator",
 		icon = "Item_Generator",
 	},
+	Nutritionist = {
+		tooltip = "Tooltip_Recipe_Nutritionist",
+		icon = "Item_Magazine_EatingRight",
+	},
 }
 
 ---@param fullType string

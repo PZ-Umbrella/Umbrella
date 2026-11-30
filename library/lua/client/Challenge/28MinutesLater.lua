@@ -16,6 +16,8 @@ function TwentyEightMinutesLater.Add() end
 ---@param playerNum number
 function TwentyEightMinutesLater.AddPlayer(playerNum, playerObj) end
 
+function TwentyEightMinutesLater.EveryOneMinute() end
+
 function TwentyEightMinutesLater.OnGameStart() end
 
 function TwentyEightMinutesLater.OnInitWorld() end

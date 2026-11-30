@@ -5,6 +5,7 @@
 ---@field addCorpseBtn ISButton
 ---@field animal3D IsoAnimal?
 ---@field animalPanel ISPanel
+---@field animalRotStage unknown
 ---@field avatarHeight number
 ---@field avatarPanel ISCharacterScreenAvatar?
 ---@field avatarWidth number

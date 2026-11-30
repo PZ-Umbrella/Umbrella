@@ -241,9 +241,6 @@ function __IsoAnimal:getAnimalTrailerSize() end
 ---@return string
 function __IsoAnimal:getAnimalType() end
 
----@return AnimalVisual
-function __IsoAnimal:getAnimalVisual() end
-
 ---@return AnimalZone
 function __IsoAnimal:getAnimalZone() end
 
@@ -524,6 +521,9 @@ function __IsoAnimal:isOnHook() end
 function __IsoAnimal:isRoadKill() end
 
 ---@return boolean
+function __IsoAnimal:isSkinRemoved() end
+
+---@return boolean
 function __IsoAnimal:isWild() end
 
 ---@param chr IsoPlayer
@@ -617,6 +617,8 @@ function __IsoAnimal:save(output, isDebugSave) end
 function __IsoAnimal:save(output, isDebugSave, serialize) end
 
 function __IsoAnimal:sendExtraUpdateToClients() end
+
+function __IsoAnimal:sendImmediateToClients() end
 
 ---@param newAge integer
 function __IsoAnimal:setAgeDebug(newAge) end

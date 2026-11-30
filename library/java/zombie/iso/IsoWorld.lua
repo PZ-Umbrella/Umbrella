@@ -16,10 +16,6 @@ function __IsoWorld:CreateRandomSurvivor(desc, sq, player) end
 ---@param y2 integer
 function __IsoWorld:CreateSwarm(num, x1, y1, x2, y2) end
 
-function __IsoWorld:DrawPlayerCone() end
-
-function __IsoWorld:DrawPlayerCone2() end
-
 function __IsoWorld:FinishAnimation() end
 
 function __IsoWorld:ForceKillAllZombies() end
@@ -194,6 +190,9 @@ function __IsoWorld:getZombieVoronois() end
 function __IsoWorld:getZoneGenerator() end
 
 function __IsoWorld:init() end
+
+---@return boolean
+function __IsoWorld:isHelicopterActive() end
 
 ---@return boolean
 function __IsoWorld:isHydroPowerOn() end
@@ -421,6 +420,9 @@ IsoWorld.WorldVersion = nil
 IsoWorld.WorldVersion_42_13 = nil
 
 ---@type integer
+IsoWorld.WorldVersion_AdminExtraInfoFlags = nil
+
+---@type integer
 IsoWorld.WorldVersion_AlarmClock = nil
 
 ---@type integer
@@ -503,6 +505,9 @@ IsoWorld.WorldVersion_InventoryItemUsesInteger = nil
 
 ---@type integer
 IsoWorld.WorldVersion_IsoCompostHealthValues = nil
+
+---@type integer
+IsoWorld.WorldVersion_ItemCustomColor = nil
 
 ---@type integer
 IsoWorld.WorldVersion_ItemWorldRotationFloats = nil
@@ -593,9 +598,6 @@ IsoWorld.instance = nil
 
 ---@type string
 IsoWorld.mapPath = nil
-
----@type boolean
-IsoWorld.mapUseJar = nil
 
 ---@type boolean
 IsoWorld.noZombies = nil

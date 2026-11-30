@@ -45,10 +45,9 @@ function __IsoMarkers:removeIsoMarker(id) end
 
 function __IsoMarkers:render() end
 
----@param perPlayerRender IsoCell.PerPlayerRender
 ---@param zLayer integer
 ---@param playerIndex integer
-function __IsoMarkers:renderIsoMarkers(perPlayerRender, zLayer, playerIndex) end
+function __IsoMarkers:renderIsoMarkers(zLayer, playerIndex) end
 
 function __IsoMarkers:reset() end
 

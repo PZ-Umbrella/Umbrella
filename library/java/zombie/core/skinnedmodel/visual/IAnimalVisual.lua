@@ -12,3 +12,6 @@ function __IAnimalVisual:getAnimalType() end
 
 ---@return AnimalVisual
 function __IAnimalVisual:getAnimalVisual() end
+
+---@return boolean
+function __IAnimalVisual:isSkinRemoved() end

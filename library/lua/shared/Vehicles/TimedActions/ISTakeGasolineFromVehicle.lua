@@ -11,6 +11,8 @@
 ---@field sound integer?
 ---@field tankStart number
 ---@field tankTarget number
+---@field unequipPrimary boolean
+---@field unequipSecondary boolean
 ---@field vehicle BaseVehicle
 ISTakeGasolineFromVehicle = ISBaseTimedAction:derive("ISTakeGasolineFromVehicle")
 ISTakeGasolineFromVehicle.Type = "ISTakeGasolineFromVehicle"

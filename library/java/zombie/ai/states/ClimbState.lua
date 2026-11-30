@@ -78,9 +78,6 @@ ClimbState.CLIMB_SPEED = nil
 ---@type number
 ClimbState.CLIMB_SPEED_FACTOR = nil
 
----@type State.Param<ClimbState.LadderDirection>
-ClimbState.DIRECTION = nil
-
 ---@type number
 ClimbState.FALL_CHANCE_BASE = nil
 

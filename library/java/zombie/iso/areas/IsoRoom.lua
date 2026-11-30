@@ -41,6 +41,8 @@ function __IsoRoom:createLights(active) end
 ---@return IsoRoomLight
 function __IsoRoom:findRoomLightByID(id) end
 
+function __IsoRoom:forceAlarm() end
+
 ---@return IsoBuilding
 function __IsoRoom:getBuilding() end
 

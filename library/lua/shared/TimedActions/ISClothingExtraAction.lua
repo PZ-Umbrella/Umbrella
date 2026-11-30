@@ -26,6 +26,9 @@ function ISClothingExtraAction:getDuration() end
 ---@return boolean
 function ISClothingExtraAction:isValid() end
 
+---@return boolean
+function ISClothingExtraAction:isValidExtra() end
+
 function ISClothingExtraAction:perform() end
 
 function ISClothingExtraAction:start() end

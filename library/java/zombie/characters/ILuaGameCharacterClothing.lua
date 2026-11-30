@@ -62,5 +62,10 @@ function __ILuaGameCharacterClothing:setClothingItem_Torso(item) end
 ---@param arg1 InventoryItem
 function __ILuaGameCharacterClothing:setWornItem(arg0, arg1) end
 
+---@param arg0 ItemBodyLocation
+---@param arg1 InventoryItem
+---@param arg2 boolean
+function __ILuaGameCharacterClothing:setWornItem(arg0, arg1, arg2) end
+
 ---@param other WornItems
 function __ILuaGameCharacterClothing:setWornItems(other) end

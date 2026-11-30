@@ -605,6 +605,8 @@ function ISWorldObjectContextMenu.onPickupGroundCoverItem(worldobjects, player, 
 ---@param plug boolean
 function ISWorldObjectContextMenu.onPlugGenerator(worldobjects, generator, player, plug) end
 
+function ISWorldObjectContextMenu.onPlugUnplug(worldobjects, object, player) end
+
 ---@param worldobjects IsoObject[]
 ---@param player integer
 ---@param itemToPipe IsoObject

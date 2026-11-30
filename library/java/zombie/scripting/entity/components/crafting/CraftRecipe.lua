@@ -385,6 +385,9 @@ function __CraftRecipe:isUsesTools() end
 function __CraftRecipe:isVanilla() end
 
 ---@return boolean
+function __CraftRecipe:isWallLike() end
+
+---@return boolean
 function __CraftRecipe:needToBeLearn() end
 
 ---@param level integer

@@ -78,9 +78,6 @@ function __IsoPlayer:calculateContext() end
 ---@return integer
 function __IsoPlayer:calculateCritChance(target) end
 
----@return boolean
-function __IsoPlayer:calculateShowAdminTag() end
-
 ---@param dir IsoDirections
 ---@return boolean
 function __IsoPlayer:canClimbOverWall(dir) end
@@ -132,11 +129,6 @@ function __IsoPlayer:clearHandToHandAttack() end
 ---@param dir IsoDirections
 ---@return boolean
 function __IsoPlayer:climbOverWall(dir) end
-
----@param b ByteBufferWriter
----@param adminUsername string
----@return ByteBufferWriter
-function __IsoPlayer:createPlayerStats(b, adminUsername) end
 
 ---@return boolean
 function __IsoPlayer:doContext() end
@@ -235,7 +227,7 @@ function __IsoPlayer:getDragCharacter() end
 ---@return IsoMovingObject
 function __IsoPlayer:getDragObject() end
 
----@return integer
+---@return PlayerCheats
 function __IsoPlayer:getExtraInfoFlags() end
 
 ---@return Fitness
@@ -458,6 +450,10 @@ function __IsoPlayer:getVoiceType() end
 ---@return number
 function __IsoPlayer:getZombieRelevenceScore(z) end
 
+---@param oldCapabilities Set<Capability>
+---@param newCapabilities Set<Capability>
+function __IsoPlayer:grantCheats(oldCapabilities, newCapabilities) end
+
 ---@return boolean
 function __IsoPlayer:hasAttachedAnimals() end
 
@@ -540,6 +536,10 @@ function __IsoPlayer:isClimbOverWallSuccess() end
 ---@return boolean
 function __IsoPlayer:isDoingActionThatCanBeCancelled() end
 
+---@param cheatType CheatType
+---@return boolean
+function __IsoPlayer:isExtraInfoFlagSet(cheatType) end
+
 ---@return boolean
 function __IsoPlayer:isFactionPvp() end
 
@@ -564,6 +564,9 @@ function __IsoPlayer:isGettingUp() end
 function __IsoPlayer:isGhostMode() end
 
 ---@return boolean
+function __IsoPlayer:isGodMod() end
+
+---@return boolean
 function __IsoPlayer:isGrapplePressed() end
 
 ---@return boolean
@@ -581,6 +584,9 @@ function __IsoPlayer:isInitiateAttack() end
 
 ---@return boolean
 function __IsoPlayer:isInvPageDirty() end
+
+---@return boolean
+function __IsoPlayer:isInvisible() end
 
 ---@return boolean
 function __IsoPlayer:isJustMoved() end
@@ -661,10 +667,16 @@ function __IsoPlayer:isSeeEveryone() end
 function __IsoPlayer:isSeeNonPvpZone() end
 
 ---@return boolean
+function __IsoPlayer:isShowAdminTag() end
+
+---@return boolean
 function __IsoPlayer:isShowTag() end
 
 ---@return boolean
 function __IsoPlayer:isSkeleton() end
+
+---@return boolean
+function __IsoPlayer:isSkinRemoved() end
 
 ---@return boolean
 function __IsoPlayer:isSkipResolveCollision() end
@@ -705,8 +717,8 @@ function __IsoPlayer:isbSeenThisFrame() end
 ---@param IS_DEBUG_SAVE boolean
 function __IsoPlayer:load(input, WorldVersion, IS_DEBUG_SAVE) end
 
----@param fileName string
-function __IsoPlayer:load(fileName) end
+---@param input InputStream
+function __IsoPlayer:load(input) end
 
 ---@param change IsoObjectChange
 ---@param bb ByteBufferReader
@@ -794,14 +806,16 @@ function __IsoPlayer:resetSelectedZonesForHighlight() end
 
 function __IsoPlayer:resetSleepingPillsTaken() end
 
+function __IsoPlayer:revokeUnauthorizedCheats() end
+
 ---@param output ByteBuffer
 ---@param IS_DEBUG_SAVE boolean
 function __IsoPlayer:save(output, IS_DEBUG_SAVE) end
 
 function __IsoPlayer:save() end
 
----@param fileName string
-function __IsoPlayer:save(fileName) end
+---@param output OutputStream
+function __IsoPlayer:save(output) end
 
 ---@param modelManager ModelManager
 ---@param isAdded boolean
@@ -886,9 +900,9 @@ function __IsoPlayer:setDragCharacter(DragCharacter) end
 ---@param DragObject IsoMovingObject
 function __IsoPlayer:setDragObject(DragObject) end
 
----@param flags integer
----@param isForced boolean
-function __IsoPlayer:setExtraInfoFlags(flags, isForced) end
+---@param cheatType CheatType
+---@param value boolean
+function __IsoPlayer:setExtraInfoFlag(cheatType, value) end
 
 ---@param pvp boolean
 function __IsoPlayer:setFactionPvp(pvp) end
@@ -903,10 +917,6 @@ function __IsoPlayer:setFollowID(followID) end
 
 ---@param forceOverride boolean
 function __IsoPlayer:setForceOverrideAnim(forceOverride) end
-
----@param aGhostMode boolean
----@param isForced boolean
-function __IsoPlayer:setGhostMode(aGhostMode, isForced) end
 
 ---@param aGhostMode boolean
 function __IsoPlayer:setGhostMode(aGhostMode) end
@@ -938,6 +948,9 @@ function __IsoPlayer:setInitiateAttack(initiate) end
 ---@param b boolean
 function __IsoPlayer:setInvPageDirty(b) end
 
+---@param invulnerable boolean
+function __IsoPlayer:setInvulnerable(invulnerable) end
+
 ---@param isFarmingBool boolean
 function __IsoPlayer:setIsFarming(isFarmingBool) end
 
@@ -952,9 +965,6 @@ function __IsoPlayer:setLastAngle(lastAngle) end
 
 ---@param lastAttackWasHandToHand boolean
 function __IsoPlayer:setLastAttackWasHandToHand(lastAttackWasHandToHand) end
-
----@param lastCheatToggleMillis integer
-function __IsoPlayer:setLastCheatToggleMillis(lastCheatToggleMillis) end
 
 ---@param lastRemoteUpdate integer
 function __IsoPlayer:setLastRemoteUpdate(lastRemoteUpdate) end
@@ -976,10 +986,6 @@ function __IsoPlayer:setMoodleCantSprint(b) end
 
 ---@param moveSpeed number
 function __IsoPlayer:setMoveSpeed(moveSpeed) end
-
----@param noClip boolean
----@param isForced boolean
-function __IsoPlayer:setNoClip(noClip, isForced) end
 
 ---@param noClip boolean
 function __IsoPlayer:setNoClip(noClip) end
@@ -1004,11 +1010,6 @@ function __IsoPlayer:setPerformingAnAction(val) end
 
 ---@param ping integer
 function __IsoPlayer:setPing(ping) end
-
----@param bb ByteBufferReader
----@param adminUsername string
----@return string
-function __IsoPlayer:setPlayerStats(bb, adminUsername) end
 
 ---@param newLvl string
 function __IsoPlayer:setRole(newLvl) end
@@ -1112,6 +1113,16 @@ function __IsoPlayer:syncClothing() end
 function __IsoPlayer:syncVisuals() end
 
 ---@return boolean
+function __IsoPlayer:teleportToClosestSpawnPoint() end
+
+---@return boolean
+function __IsoPlayer:teleportToNonCorruptChunk() end
+
+---@param radius integer
+---@return boolean
+function __IsoPlayer:teleportToNonCorruptChunkWithinRange(radius) end
+
+---@return boolean
 function __IsoPlayer:tooDarkToRead() end
 
 ---@param suffix string
@@ -1122,6 +1133,10 @@ function __IsoPlayer:transmitPlayerVoiceSound(suffix) end
 function __IsoPlayer:triggerMusicIntensityEvent(id) end
 
 function __IsoPlayer:update() end
+
+---@param oldCapabilities Set<Capability>
+---@param newCapabilities Set<Capability>
+function __IsoPlayer:updateCheats(oldCapabilities, newCapabilities) end
 
 function __IsoPlayer:updateEnduranceWhileInVehicle() end
 
@@ -1150,6 +1165,12 @@ IsoPlayer.MAX = nil
 
 ---@type boolean
 IsoPlayer.NoSound = nil
+
+---@type string
+IsoPlayer.PLAYER_CORRUPT_CHUNK_TELEPORT_FAIL = nil
+
+---@type string
+IsoPlayer.PLAYER_CORRUPT_CHUNK_TELEPORT_SUCCESS = nil
 
 ---@type integer
 IsoPlayer.assumedPlayer = nil
@@ -1234,8 +1255,12 @@ function IsoPlayer.getPlayerIndex() end
 ---@return integer
 function IsoPlayer.getPlayerIndex(chr) end
 
----@return ArrayList<IsoPlayer>
+---@return List<IsoPlayer>
 function IsoPlayer.getPlayers() end
+
+---@param filter Predicate<IsoPlayer>
+---@return List<IsoPlayer>
+function IsoPlayer.getPlayers(filter) end
 
 ---@return string
 function IsoPlayer.getUniqueFileName() end

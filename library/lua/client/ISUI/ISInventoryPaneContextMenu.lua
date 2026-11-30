@@ -483,6 +483,8 @@ function ISInventoryPaneContextMenu.onAddItemInEvoRecipe(recipe, baseItem, usedI
 ---@param player integer
 function ISInventoryPaneContextMenu.onApplyBandage(bandages, bodyPart, player) end
 
+function ISInventoryPaneContextMenu.onChamberRound(playerObj, weapon) end
+
 ---@param playerObj IsoPlayer
 ---@param weapon HandWeapon
 ---@param newfiremode string

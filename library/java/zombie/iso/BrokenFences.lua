@@ -32,6 +32,8 @@ function __BrokenFences:isBreakableObject(obj) end
 ---@return boolean
 function __BrokenFences:isBreakableSprite(spriteName) end
 
+function __BrokenFences:onTileDefinitionsLoaded() end
+
 ---@param obj IsoObject
 function __BrokenFences:setDamagedLeft(obj) end
 

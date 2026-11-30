@@ -15,4 +15,7 @@
 ---(Not exposed)
 ---@class IDebugLogFormatter
 
+---(Not exposed)
+---@class IDebugTypeCategory<E>
+
 zombie.debug = {}

@@ -15,9 +15,6 @@ function __PerformanceSettings:getLightingFPS() end
 ---@return integer
 function __PerformanceSettings:getLightingQuality() end
 
----@return boolean
-function __PerformanceSettings:getNewRoofHiding() end
-
 ---@return integer
 function __PerformanceSettings:getPuddlesQuality() end
 
@@ -48,9 +45,6 @@ function __PerformanceSettings:setLightingFPS(fps) end
 ---@param lighting integer
 function __PerformanceSettings:setLightingQuality(lighting) end
 
----@param enabled boolean
-function __PerformanceSettings:setNewRoofHiding(enabled) end
-
 ---@param puddles integer
 function __PerformanceSettings:setPuddlesQuality(puddles) end
 
@@ -70,9 +64,6 @@ PerformanceSettings.auto3DZombies = nil
 
 ---@type integer
 PerformanceSettings.baseStaticAnimFramerate = nil
-
----@type boolean
-PerformanceSettings.fboRenderChunk = nil
 
 ---@type integer
 PerformanceSettings.fogQuality = nil
@@ -94,9 +85,6 @@ PerformanceSettings.manualFrameSkips = nil
 
 ---@type boolean
 PerformanceSettings.modelLighting = nil
-
----@type boolean
-PerformanceSettings.newRoofHiding = nil
 
 ---@type integer
 PerformanceSettings.numberZombiesBlended = nil

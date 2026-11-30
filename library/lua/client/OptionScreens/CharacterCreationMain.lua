@@ -76,9 +76,9 @@
 ---@field yOffset number
 CharacterCreationMain = ISPanelJoypad:derive("CharacterCreationMain")
 CharacterCreationMain.Type = "CharacterCreationMain"
-CharacterCreationMain.savefile = "saved_outfits.txt"
 CharacterCreationMain.forceUpdateCombo = nil ---@type boolean?
 CharacterCreationMain.instance = nil ---@type CharacterCreationMain?
+CharacterCreationMain.savefile = "saved_outfits.txt"
 
 ---@param self CharacterCreationMain
 ---@param box ISComboBox

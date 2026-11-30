@@ -8,6 +8,7 @@
 ---@field petrolCan InventoryItem
 ---@field sound integer?
 ---@field square IsoGridSquare
+---@field unequip boolean
 ISTakeFuel = ISBaseTimedAction:derive("ISTakeFuel")
 ISTakeFuel.Type = "ISTakeFuel"
 

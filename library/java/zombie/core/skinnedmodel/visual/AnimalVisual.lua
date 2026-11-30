@@ -37,6 +37,9 @@ function __AnimalVisual:getSkinTexture() end
 ---@return boolean
 function __AnimalVisual:isSkeleton() end
 
+---@return boolean
+function __AnimalVisual:isSkinRemoved() end
+
 ---@param input ByteBuffer
 ---@param worldVersion integer
 function __AnimalVisual:load(input, worldVersion) end

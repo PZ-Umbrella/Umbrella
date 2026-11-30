@@ -168,6 +168,8 @@ function __DummySoundEmitter:tick() end
 ---@param handle integer
 function __DummySoundEmitter:triggerCue(handle) end
 
+function __DummySoundEmitter:updatePositionsOnly() end
+
 DummySoundEmitter = {}
 
 ---@return DummySoundEmitter

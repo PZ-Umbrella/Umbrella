@@ -94,3 +94,5 @@ function __BaseCharacterSoundEmitter:stopSoundLocal(handle) end
 function __BaseCharacterSoundEmitter:tick() end
 
 function __BaseCharacterSoundEmitter:unregister() end
+
+function __BaseCharacterSoundEmitter:updatePositionsOnly() end

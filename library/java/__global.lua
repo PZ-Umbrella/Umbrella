@@ -11,18 +11,18 @@ function AddWorldSound(player, radius, volume) end
 
 ---@param itemId integer
 ---@param itemType string
----@param playerID integer
+---@param playerId integer
 ---@param username string
-function InvMngGetItem(itemId, itemType, playerID, username) end
+function InvMngGetItem(itemId, itemType, playerId, username) end
 
 ---@param itemId integer
----@param playerID integer
+---@param playerId integer
 ---@param username string
-function InvMngRemoveItem(itemId, playerID, username) end
+function InvMngRemoveItem(itemId, playerId, username) end
 
 ---@param item InventoryItem
----@param playerID integer
-function InvMngUpdateItem(item, playerID) end
+---@param playerId integer
+function InvMngUpdateItem(item, playerId) end
 
 ---@param cmd string
 function NewMapBinaryFile(cmd) end
@@ -789,8 +789,6 @@ function forceChangeState(state) end
 
 function forceDisconnect() end
 
-function forceSnowCheck() end
-
 ---@return string
 function generateSecretKey() end
 
@@ -898,6 +896,9 @@ function getCPUWait() end
 ---@param c Coroutine
 ---@return integer
 function getCallframeTop(c) end
+
+---@return string
+function getCallingModId() end
 
 ---@return number
 function getCameraOffX() end
@@ -1383,13 +1384,10 @@ function getModDirectoryTable() end
 ---@return BufferedReader? # File reader, or null if the path or mod was not valid.
 function getModFileReader(modId, filename, createIfNull) end
 
----Gets a file writer for a file in a mod's directory. Note: it is generally unwise to write to a mod's lua or scripts directories, as this will change the checksum.
----@param modId string? ID of the target mod. If null, the path will be relative to the local mods directory.
----@param filename string Path, relative to the mod's common folder, to write to. '..' is not allowed and only the following extensions are allowed: 'ini', 'cfg', 'txt', 'log', 'json'.
----@param createIfNull boolean Whether to create the file if it does not exist. The created file will be empty.
----@param append boolean Whether to open the file in append mode. If true, the writer will write after the file's current contents. If false, the current contents of the file will be erased.
----@return LuaManager.GlobalObject.LuaFileWriter? # The file writer, or null if the path or mod was not valid.
-function getModFileWriter(modId, filename, createIfNull, append) end
+---@param modId string
+---@param filename string
+---@return BufferedReader
+function getModFileReader(modId, filename) end
 
 ---@param modDir string
 ---@return ChooseGameInfo.Mod
@@ -1398,6 +1396,13 @@ function getModInfo(modDir) end
 ---@param modID string
 ---@return ChooseGameInfo.Mod
 function getModInfoByID(modID) end
+
+---@return ModStorage
+function getModStorage() end
+
+---@param modId string
+---@return ModStorage
+function getModStorage(modId) end
 
 ---@return integer
 function getMouseX() end
@@ -1431,7 +1436,7 @@ function getNumClassFields(o) end
 ---@return integer
 function getNumClassFunctions(o) end
 
----@return ArrayList<IsoPlayer>
+---@return List<IsoPlayer>
 function getOnlinePlayers() end
 
 ---@return string
@@ -1484,6 +1489,9 @@ function getPlayerScreenWidth(player) end
 
 ---@return table
 function getPublicServersList() end
+
+---@return integer
+function getPublicServersListUpdates() end
 
 ---@return IsoPuddles
 function getPuddlesManager() end
@@ -1565,6 +1573,9 @@ function getServerOptions() end
 
 ---@return string
 function getServerPasswordFromArgs() end
+
+---@return integer
+function getServerPingUpdates() end
 
 ---@return string
 function getServerPort() end
@@ -1690,10 +1701,6 @@ function getTileOverlays() end
 
 ---@return integer
 function getTimeInMillis() end
-
----@param clazzStr string
----@param field string
-function timerGetKept(clazzStr, field) end
 
 ---@return integer
 function getTimestamp() end
@@ -1875,6 +1882,9 @@ function isFloatingGamepadTextInputVisible() end
 
 ---@return boolean
 function isGamePaused() end
+
+---@return boolean
+function isHelicopterActive() end
 
 ---@return boolean
 function isIngameState() end
@@ -2087,7 +2097,7 @@ function lineSeparator() end
 function listFilesInModDirectory(modID, directory) end
 
 ---@param directory string
----@return ArrayList<string>
+---@return List<string>
 function listFilesInZomboidLuaDirectory(directory) end
 
 ---@param name string
@@ -2339,6 +2349,8 @@ function requestMedicalCheck(target, requester) end
 
 function requestPVPEvents() end
 
+function requestPublicServersList() end
+
 function requestRoles() end
 
 ---@param you IsoPlayer
@@ -2353,11 +2365,6 @@ function requestUsers() end
 ---@param f string
 ---@return any
 function require(f) end
-
-function resetRegionFile() end
-
----@param clazzStr string
-function timersReset(clazzStr) end
 
 function resumeSoundAndMusic() end
 
@@ -2378,6 +2385,8 @@ function saveControllerSettings(c) end
 function saveGame() end
 
 function saveModsFile() end
+
+function savePublicServerPings() end
 
 function scoreboardUpdate() end
 
@@ -2912,12 +2921,6 @@ function showSteamFloatingGamepadTextInput(multiLine, x, y, width, height) end
 ---@return boolean
 function showSteamGamepadTextInput(password, multiLine, description, maxChars, existingText) end
 
----@param clazzStr string
-function timersShowMean(clazzStr) end
-
----@param clazzStr string
-function timersShowTotal(clazzStr) end
-
 ---@param scriptName string
 function showVehicleEditor(scriptName) end
 
@@ -3179,7 +3182,13 @@ function updateChatSettings(fontSize, showTimestamp, showTitle) end
 function updateFire() end
 
 ---@param server Server
+function updatePingToServer(server) end
+
+---@param server Server
 function updateServerToAccountList(server) end
+
+---@param server Server
+function updateVisiblePingToServer(server) end
 
 ---@param use boolean
 function useStaticErosionRand(use) end

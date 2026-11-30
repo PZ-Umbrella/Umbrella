@@ -125,6 +125,9 @@ function __IsoDoor:getBaseForceOpenChance(owner) end
 ---@return string
 function __IsoDoor:getBreakSound() end
 
+---@return IsoSprite
+function __IsoDoor:getCurtainSprite() end
+
 ---@param pos Vector2
 ---@return Vector2
 function __IsoDoor:getFacingPosition(pos) end

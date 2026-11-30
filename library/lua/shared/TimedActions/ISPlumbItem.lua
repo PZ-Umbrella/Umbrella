@@ -24,6 +24,9 @@ function ISPlumbItem:stop() end
 
 function ISPlumbItem:update() end
 
+---@return unknown
+function ISPlumbItem:waitToStart() end
+
 ---@param character IsoPlayer
 ---@param itemToPipe IsoObject
 ---@param wrench InventoryItem

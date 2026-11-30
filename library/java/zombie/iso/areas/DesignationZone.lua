@@ -53,6 +53,9 @@ function __DesignationZone:unloading() end
 
 DesignationZone = {}
 
+---@type integer
+DesignationZone.MAX_ZONE_WIDTH_TILES = nil
+
 ---@type ArrayList<DesignationZone>
 DesignationZone.allZones = nil
 

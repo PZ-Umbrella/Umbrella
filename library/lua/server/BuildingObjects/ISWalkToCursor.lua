@@ -16,6 +16,15 @@ ISWalkToCursor.Type = "ISWalkToCursor"
 ---@return boolean?
 function ISWalkToCursor:create(x, y, z, north, sprite) end
 
+---@return string?
+function ISWalkToCursor:getAPrompt() end
+
+---@return unknown?
+function ISWalkToCursor:getLBPrompt() end
+
+---@return unknown?
+function ISWalkToCursor:getRBPrompt() end
+
 ---@param square IsoGridSquare
 ---@return boolean
 function ISWalkToCursor:isValid(square) end
@@ -23,6 +32,8 @@ function ISWalkToCursor:isValid(square) end
 ---@param square IsoGridSquare
 ---@return IsoGridSquare?
 function ISWalkToCursor:locateTargetSquare(square) end
+
+function ISWalkToCursor:onJoypadPressButton(joypadIndex, joypadData, button) end
 
 ---@param x number
 ---@param y number

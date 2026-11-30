@@ -23,23 +23,23 @@ function __DebugLog:echoToLogFiles(debugType, logSeverity, callerAffix, rawOutSt
 ---@param debugType DebugType
 ---@param logSeverity LogSeverity
 ---@param callerAffix string
----@param outputStr any
+---@param output any
 ---@return string
-function __DebugLog:formatLogStringAnimationRecordingFile(debugType, logSeverity, callerAffix, outputStr) end
+function __DebugLog:formatLogStringAnimationRecordingFile(debugType, logSeverity, callerAffix, output) end
 
 ---@param debugType DebugType
 ---@param logSeverity LogSeverity
 ---@param callerAffix string
----@param outputStr any
+---@param output any
 ---@return string
-function __DebugLog:formatLogStringForConsole(debugType, logSeverity, callerAffix, outputStr) end
+function __DebugLog:formatLogStringForConsole(debugType, logSeverity, callerAffix, output) end
 
 ---@param debugType DebugType
 ---@param logSeverity LogSeverity
 ---@param callerAffix string
----@param outputStr any
+---@param output any
 ---@return string
-function __DebugLog:formatLogStringForLogFile(debugType, logSeverity, callerAffix, outputStr) end
+function __DebugLog:formatLogStringForLogFile(debugType, logSeverity, callerAffix, output) end
 
 ---@return PrintStream
 function __DebugLog:getRecordingOut() end

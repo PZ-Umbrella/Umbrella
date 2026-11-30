@@ -88,6 +88,8 @@ function forageServer.removeZone(_zoneData) end
 ---@param _entry umbrella.Foraging.PoolEntry
 function forageServer.scanAffinity(_player, _zoneData, _entry) end
 
+function forageServer.showForageHalo(_character, _itemList) end
+
 function forageServer.syncForageData() end
 
 function forageServer.updateData() end

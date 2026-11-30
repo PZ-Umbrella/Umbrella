@@ -95,9 +95,6 @@ function __IsoChunkMap:getWorldYMinTiles() end
 
 function __IsoChunkMap:processAllLoadGridSquare() end
 
----@param zza integer
-function __IsoChunkMap:renderBloodForChunks(zza) end
-
 ---@param c IsoChunk
 ---@param bRequireLock boolean
 ---@return boolean
@@ -185,6 +182,9 @@ function IsoChunkMap.CalcChunkWidth() end
 ---@param tileZ integer
 ---@return boolean
 function IsoChunkMap.isGridSquareOutOfRangeZ(tileZ) end
+
+---@param chunk IsoChunk
+function IsoChunkMap.removeChunk(chunk) end
 
 ---@param x integer
 ---@param y integer

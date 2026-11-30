@@ -126,12 +126,16 @@ function __IsoHutch:releaseAllAnimals() end
 ---@param animal IsoAnimal
 function __IsoHutch:removeAnimal(animal) end
 
+---@param egg Food
+function __IsoHutch:removeEgg(egg) end
+
 function __IsoHutch:removeFromWorld() end
 
 function __IsoHutch:removeHutch() end
 
----@param hutch IsoHutch
-function __IsoHutch:removeHutchObject(hutch) end
+---@param originalItem Food
+---@param newItem Food
+function __IsoHutch:replaceEgg(originalItem, newItem) end
 
 ---@param output ByteBuffer
 ---@param isDebugSave boolean

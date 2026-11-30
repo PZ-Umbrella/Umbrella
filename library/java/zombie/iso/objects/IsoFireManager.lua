@@ -88,11 +88,6 @@ function IsoFireManager.Fire_LightCalc(FireSquare, TestSquare, playerIndex) end
 ---@param TestSquare IsoGridSquare
 function IsoFireManager.LightTileWithFire(TestSquare) end
 
----@deprecated
----@param cell IsoCell
----@param gridSquare IsoGridSquare
-function IsoFireManager.MolotovSmash(cell, gridSquare) end
-
 ---@param DyingFire IsoFire
 function IsoFireManager.Remove(DyingFire) end
 

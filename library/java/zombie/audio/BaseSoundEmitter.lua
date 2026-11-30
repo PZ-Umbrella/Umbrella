@@ -170,6 +170,8 @@ function __BaseSoundEmitter:tick() end
 ---@param handle integer
 function __BaseSoundEmitter:triggerCue(handle) end
 
+function __BaseSoundEmitter:updatePositionsOnly() end
+
 BaseSoundEmitter = {}
 
 ---@type Class<BaseSoundEmitter>

@@ -22,9 +22,6 @@
 ---@class CorpseCount.ChunkData
 
 ---(Not exposed)
----@class DiamondMatrixIterator
-
----(Not exposed)
 ---@class FishSchoolManager.ChumData
 
 ---(Not exposed)
@@ -38,15 +35,6 @@
 
 ---(Not exposed)
 ---@class IsoCell.BuildingSearchCriteria
-
----(Not exposed)
----@class IsoCell.PerPlayerRender
-
----(Not exposed)
----@class IsoCell.SnowGrid
-
----(Not exposed)
----@class IsoCell.SnowGridTiles
 
 ---(Not exposed)
 ---@class IsoCell.StencilArea
@@ -77,9 +65,6 @@
 ---@class IsoGridOcclusionData
 
 ---(Not exposed)
----@class IsoGridOcclusionData.OcclusionFilter
-
----(Not exposed)
 ---@class IsoGridSquare.GetSquare
 
 ---(Not exposed)
@@ -90,10 +75,6 @@
 
 ---(Not exposed)
 ---@class IsoGridSquareCollisionData
-
----(Not exposed)
----Created by ChrisWood (Tanglewood Games Limited) on 01/11/2017.
----@class IsoGridStack
 
 ---(Not exposed)
 ---@class IsoMetaGrid.MetaGridLoaderThread

@@ -9,6 +9,9 @@ function __WornItem:getItem() end
 ---@return ItemBodyLocation
 function __WornItem:getLocation() end
 
+---@return boolean
+function __WornItem:isBandageOrWound() end
+
 WornItem = {}
 
 ---@param itemBodyLocation ItemBodyLocation

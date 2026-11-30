@@ -16,8 +16,12 @@ function __InventoryContainer:IsInventoryContainer() end
 ---@param container ItemContainer
 function __InventoryContainer:OnBeforeRemoveFromContainer(container) end
 
+function __InventoryContainer:addToProcessItems() end
+
 ---@return ItemBodyLocation
 function __InventoryContainer:canBeEquipped() end
+
+function __InventoryContainer:generateLoot() end
 
 ---@return number
 function __InventoryContainer:getBloodLevel() end
@@ -50,8 +54,15 @@ function __InventoryContainer:getInventory() end
 ---@return number
 function __InventoryContainer:getInventoryWeight() end
 
+---@param index integer
+---@return InventoryItem
+function __InventoryContainer:getItem(index) end
+
 ---@return ItemContainer
 function __InventoryContainer:getItemContainer() end
+
+---@return integer
+function __InventoryContainer:getItemCount() end
 
 ---@return number
 function __InventoryContainer:getMaxItemSize() end
@@ -65,6 +76,8 @@ function __InventoryContainer:isEmpty() end
 ---@param input ByteBuffer
 ---@param WorldVersion integer
 function __InventoryContainer:load(input, WorldVersion) end
+
+function __InventoryContainer:removeFromProcessItems() end
 
 function __InventoryContainer:reset() end
 
@@ -86,6 +99,9 @@ function __InventoryContainer:setItemContainer(cont) end
 
 ---@param weightReduction integer
 function __InventoryContainer:setWeightReduction(weightReduction) end
+
+---@return boolean
+function __InventoryContainer:shouldUpdateInWorld() end
 
 function __InventoryContainer:updateAge() end
 

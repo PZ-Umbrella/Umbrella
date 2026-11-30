@@ -104,6 +104,10 @@ function __BaseVehicle:addToWorld(crashed) end
 ---@param partsNew VehicleParts
 function __BaseVehicle:adoptParts(partsNew) end
 
+---@param visitor BiPredicate<BaseVehicle, BaseVehicle.Passenger>
+---@return boolean
+function __BaseVehicle:anyPassenger(visitor) end
+
 function __BaseVehicle:applyAccumulatedImpulsesFromHitObjectsToPhysics() end
 
 function __BaseVehicle:applyAllImpulsesFromProneCharacters() end
@@ -526,10 +530,6 @@ function __BaseVehicle:getAuthorizationDescription() end
 
 ---@return number
 function __BaseVehicle:getBaseQuality() end
-
----@param chr IsoGameCharacter
----@return integer
-function __BaseVehicle:getBestSeat(chr) end
 
 ---@param id string
 ---@return number
@@ -1343,6 +1343,9 @@ function __BaseVehicle:isListenerInRange(range) end
 function __BaseVehicle:isLocalPhysicSim() end
 
 ---@return boolean
+function __BaseVehicle:isLocalPlayerInVehicle() end
+
+---@return boolean
 function __BaseVehicle:isMechanicUIOpen() end
 
 ---@param netPlayerAuthorization BaseVehicle.Authorization
@@ -1358,6 +1361,10 @@ function __BaseVehicle:isOnScreen() end
 
 ---@return boolean
 function __BaseVehicle:isOperational() end
+
+---@param passenger BaseVehicle.Passenger
+---@return boolean
+function __BaseVehicle:isPassengerLocalPlayer(passenger) end
 
 ---@param chr IsoGameCharacter
 ---@param seat integer

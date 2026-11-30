@@ -41,6 +41,9 @@ function __HandWeapon:canBePlaced() end
 function __HandWeapon:canBeReused() end
 
 ---@return boolean
+function __HandWeapon:canChamberRound() end
+
+---@return boolean
 function __HandWeapon:canEmitLight() end
 
 ---@param player IsoPlayer
@@ -140,6 +143,9 @@ function __HandWeapon:getBulletOutSound() end
 
 ---@return string
 function __HandWeapon:getCategory() end
+
+---@return ChamberRoundType
+function __HandWeapon:getChamberRoundType() end
 
 ---@return string
 function __HandWeapon:getClickSound() end

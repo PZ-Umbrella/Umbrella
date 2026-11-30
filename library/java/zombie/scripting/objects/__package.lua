@@ -13,6 +13,9 @@
 ---@class Catalogue
 
 ---(Not exposed)
+---@class ChamberRoundType
+
+---(Not exposed)
 ---@class CharacterProfessionDefinitionScript
 
 ---(Not exposed)

@@ -1,7 +1,7 @@
 ---@meta _
 
 ---(Not exposed)
----@class INetworkPacket: INetworkPacketField
+---@class INetworkPacket: INetworkPacketField, IAntiCheat
 local __INetworkPacket = {}
 
 ---@return boolean

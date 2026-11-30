@@ -173,6 +173,8 @@ function __FMODSoundEmitter:tick() end
 ---@param soundRef integer
 function __FMODSoundEmitter:triggerCue(soundRef) end
 
+function __FMODSoundEmitter:updatePositionsOnly() end
+
 FMODSoundEmitter = {}
 
 function FMODSoundEmitter.update() end

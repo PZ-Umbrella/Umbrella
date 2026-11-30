@@ -517,6 +517,9 @@ function __Food:updateAge(bSendItemStats) end
 
 function __Food:updateClientCookingSounds() end
 
+---@param hutch IsoHutch
+function __Food:updateInHutch(hutch) end
+
 ---@param emitter BaseSoundEmitter
 ---@param params SoundLimiterParams
 function __Food:updateSound(emitter, params) end
@@ -525,6 +528,9 @@ Food = {}
 
 ---@type number
 Food.FreezerAgeMultiplier = nil
+
+---@type integer
+Food.POISON_DETECTION_LEVEL_NONE = nil
 
 ---@param module string
 ---@param name string

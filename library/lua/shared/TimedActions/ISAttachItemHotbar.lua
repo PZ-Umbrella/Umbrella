@@ -25,6 +25,8 @@ function ISAttachItemHotbar:isValid() end
 
 function ISAttachItemHotbar:perform() end
 
+function ISAttachItemHotbar:playAttachSound() end
+
 function ISAttachItemHotbar:serverStart() end
 
 function ISAttachItemHotbar:start() end
@@ -40,3 +42,13 @@ function ISAttachItemHotbar:update() end
 ---@param slotDef umbrella.ISHotbar.AttachDefinition
 ---@return ISAttachItemHotbar
 function ISAttachItemHotbar:new(character, item, slot, slotIndex, slotDef) end
+
+---@class WeaponAttachmentPoint_SlotTypeToParameterValue
+WeaponAttachmentPoint_SlotTypeToParameterValue = {
+	Back = 0.0,
+	HolsterLeft = 2.0,
+	HolsterRight = 2.0,
+	Holster = 2.0,
+	SmallBeltLeft = 1.0,
+	SmallBeltRight = 1.0,
+}

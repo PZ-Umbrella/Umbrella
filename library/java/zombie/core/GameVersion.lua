@@ -16,8 +16,14 @@ function __GameVersion:getMajor() end
 ---@return integer
 function __GameVersion:getMinor() end
 
+---@return integer
+function __GameVersion:getPatch() end
+
 ---@return string
 function __GameVersion:getSuffix() end
+
+---@return integer
+function __GameVersion:hashCode() end
 
 ---@param rhs GameVersion
 ---@return boolean
@@ -44,11 +50,17 @@ GameVersion = {}
 ---@return GameVersion
 function GameVersion.parse(str) end
 
+---@param str string
+---@param defaultPatch integer
+---@return GameVersion
+function GameVersion.parse(str, defaultPatch) end
+
 ---@param major integer
 ---@param minor integer
+---@param patch integer
 ---@param suffix string
 ---@return GameVersion
-function GameVersion.new(major, minor, suffix) end
+function GameVersion.new(major, minor, patch, suffix) end
 
 ---@type Class<GameVersion>
 GameVersion.class = nil

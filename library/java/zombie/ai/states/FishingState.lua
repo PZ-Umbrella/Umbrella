@@ -5,6 +5,10 @@
 local __FishingState = {}
 
 ---@param owner IsoGameCharacter
+---@return number
+function __FishingState:awayCheckDistance(owner) end
+
+---@param owner IsoGameCharacter
 function __FishingState:enter(owner) end
 
 ---@param owner IsoGameCharacter

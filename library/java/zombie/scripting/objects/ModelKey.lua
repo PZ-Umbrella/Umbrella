@@ -7069,6 +7069,9 @@ ModelKey.NOVEL_OPEN = nil
 ModelKey.NULL = nil
 
 ---@type ModelKey
+ModelKey.NUTRITIONIST_MAG_GROUND = nil
+
+---@type ModelKey
 ModelKey.NUTS_AND_BOLTS = nil
 
 ---@type ModelKey

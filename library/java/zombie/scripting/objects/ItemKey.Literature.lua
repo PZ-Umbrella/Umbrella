@@ -1182,6 +1182,9 @@ Literature.NOTEBOOK = nil
 Literature.NOTEPAD = nil
 
 ---@type ItemKey
+Literature.NUTRITIONIST_MAG = nil
+
+---@type ItemKey
 Literature.OFFICIAL_DOCUMENT = nil
 
 ---@type ItemKey

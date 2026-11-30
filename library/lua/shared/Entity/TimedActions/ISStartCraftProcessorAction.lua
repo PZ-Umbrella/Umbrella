@@ -4,7 +4,7 @@
 ---@field component Component
 ---@field craftProcessor CraftLogic
 ---@field entity IsoObject
-ISStartCraftProcessorAction = ISBaseTimedAction:derive("ISStartCraftProcessorAction")
+ISStartCraftProcessorAction = {}
 ISStartCraftProcessorAction.Type = "ISStartCraftProcessorAction"
 
 ---@return number

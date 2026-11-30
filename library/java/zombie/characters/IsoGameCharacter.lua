@@ -1382,6 +1382,9 @@ function __IsoGameCharacter:getFireMode() end
 ---@return integer # the FireSpreadProbability
 function __IsoGameCharacter:getFireSpreadProbability() end
 
+---@return InventoryItem
+function __IsoGameCharacter:getFirstActiveHotbarRadio() end
+
 ---@return IsoGameCharacter # the FollowingTarget
 function __IsoGameCharacter:getFollowingTarget() end
 
@@ -3192,6 +3195,10 @@ function __IsoGameCharacter:setCanUseLootZed(b) end
 ---@param characterGender CharacterGender
 function __IsoGameCharacter:setCharacterGender(characterGender) end
 
+---@param cheatType CheatType
+---@param value boolean
+function __IsoGameCharacter:setCheat(cheatType, value) end
+
 ---@param clickSound string
 function __IsoGameCharacter:setClickSound(clickSound) end
 
@@ -3263,6 +3270,9 @@ function __IsoGameCharacter:setDirectionAngle(angleDegrees) end
 ---@param doDeathSound boolean
 function __IsoGameCharacter:setDoDeathSound(doDeathSound) end
 
+---@param val boolean
+function __IsoGameCharacter:setDraggingCorpse(val) end
+
 ---@param value boolean
 function __IsoGameCharacter:setEditingRagdoll(value) end
 
@@ -3312,10 +3322,6 @@ function __IsoGameCharacter:setForwardDirectionFromIsoDirection() end
 
 ---@param directions IsoDirections
 function __IsoGameCharacter:setForwardIsoDirection(directions) end
-
----@param b boolean
----@param isForced boolean
-function __IsoGameCharacter:setGodMod(b, isForced) end
 
 ---@param b boolean
 function __IsoGameCharacter:setGodMod(b) end
@@ -3398,10 +3404,6 @@ function __IsoGameCharacter:setInvincible(invincible) end
 
 ---@param b boolean
 function __IsoGameCharacter:setInvisible(b) end
-
----@param b boolean
----@param isForced boolean
-function __IsoGameCharacter:setInvisible(b, isForced) end
 
 ---@param invulnerable boolean
 function __IsoGameCharacter:setInvulnerable(invulnerable) end

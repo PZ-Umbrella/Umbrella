@@ -214,9 +214,6 @@ function __Core:getDebug() end
 ---@return ArrayList<integer>
 function __Core:getDefaultZoomLevels() end
 
----@return string
-function __Core:getGameAndBuildVersion() end
-
 ---@return GameMode
 function __Core:getGameMode() end
 
@@ -413,9 +410,6 @@ function __Core:getOptionDoContainerOutline() end
 
 ---@return boolean
 function __Core:getOptionDoDoorSpriteEffects() end
-
----@return boolean
-function __Core:getOptionDoVideoEffects() end
 
 ---@return boolean
 function __Core:getOptionDoWindSpriteEffects() end
@@ -787,6 +781,11 @@ function __Core:initPoisonousMushroom() end
 function __Core:initShaders() end
 
 ---@param keyB Core.KeyBinding
+---@param testKey integer
+---@return boolean
+function __Core:invalidBindingShiftCtrl(keyB, testKey) end
+
+---@param keyB Core.KeyBinding
 ---@return boolean
 function __Core:invalidBindingShiftCtrl(keyB) end
 
@@ -878,9 +877,6 @@ function __Core:isOptionSimpleClothingTextures(bZombie) end
 
 ---@return boolean
 function __Core:isOptiondblTapJogToSprint() end
-
----@return boolean
-function __Core:isPopulateServerListOnStart() end
 
 ---@return boolean
 function __Core:isRenderPrecipIndoors() end
@@ -1136,9 +1132,6 @@ function __Core:setOptionDoContainerOutline(b) end
 
 ---@param b boolean
 function __Core:setOptionDoDoorSpriteEffects(b) end
-
----@param b boolean
-function __Core:setOptionDoVideoEffects(b) end
 
 ---@param b boolean
 function __Core:setOptionDoWindSpriteEffects(b) end
@@ -1428,9 +1421,6 @@ function __Core:setPoisonousBerry(poisonousBerry) end
 ---@param poisonousMushroom string
 function __Core:setPoisonousMushroom(poisonousMushroom) end
 
----@param populateServerListOnStart boolean
-function __Core:setPopulateServerListOnStart(populateServerListOnStart) end
-
 ---@param optionRenderPrecipIndoors boolean
 function __Core:setRenderPrecipIndoors(optionRenderPrecipIndoors) end
 
@@ -1597,12 +1587,6 @@ Core.dirtyGlobalLightsCount = nil
 ---@type boolean
 Core.exiting = nil
 
----@type string
-Core.gameMap = nil
-
----@type string
-Core.gameSaveWorld = nil
-
 ---@type integer
 Core.height = nil
 
@@ -1691,6 +1675,18 @@ function Core.UnfocusActiveTextEntryBox() end
 ---@param imgh integer
 ---@return kahlua.Array<integer>
 function Core.flipPixels(imgPixels, imgw, imgh) end
+
+---@param map string
+function Core.gameMap(map) end
+
+---@return string
+function Core.gameMap() end
+
+---@param world string
+function Core.gameSaveWorld(world) end
+
+---@return string
+function Core.gameSaveWorld() end
 
 ---@return integer
 function Core.getGLMajorVersion() end

@@ -150,11 +150,6 @@ function __WorldMarkers:render() end
 ---@param worldDraw boolean
 function __WorldMarkers:renderDirectionArrow(worldDraw) end
 
----@param perPlayerRender IsoCell.PerPlayerRender
----@param zLayer integer
----@param playerIndex integer
-function __WorldMarkers:renderGridSquareMarkers(perPlayerRender, zLayer, playerIndex) end
-
 ---@param z integer
 function __WorldMarkers:renderGridSquareMarkers(z) end
 

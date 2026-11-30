@@ -176,10 +176,6 @@ function __GameTime:getNightMax() end
 ---@return number
 function __GameTime:getNightMin() end
 
----@deprecated
----@return number # the NightTint
-function __GameTime:getNightTint() end
-
 ---Gets the number of nights that have passed since the save was created. 7am is considered the end of a night.
 ---@return integer # Number of nights since game start.
 function __GameTime:getNightsSurvived() end
@@ -470,6 +466,9 @@ function __GameTime:update(bSleeping) end
 function __GameTime:updateCalendar(year, month, dayOfMonth, hourOfDay, minute) end
 
 GameTime = {}
+
+---@type integer
+GameTime.MILLISECONDS_PER_MINUTE = nil
 
 ---@type integer
 GameTime.MILLISECONDS_PER_SECOND = nil

@@ -12,6 +12,7 @@
 ---@field created boolean
 ---@field default_banner Texture
 ---@field default_bottom_background Texture
+---@field duplicateSteamServers table
 ---@field filter ISTextEntryBox
 ---@field filterEmptyServer ISTickBox
 ---@field filterFullServer ISTickBox
@@ -25,7 +26,11 @@
 ---@field leftInternetPanel ISPanel
 ---@field listChanged boolean
 ---@field modal table?
+---@field pingSortTime number
+---@field pingUpdates number
 ---@field progressBarColor umbrella.RGBA
+---@field publicServers table
+---@field publicServersUpdates number
 ---@field refreshBtn ISButton
 ---@field rightPanel ISPanel
 ---@field rightPanelFavouritesButton ISMPButton
@@ -41,6 +46,7 @@
 ---@field serverInfoBluePanelColor umbrella.RGBA
 ---@field serverInfoBlueTextColor umbrella.RGBA
 ---@field serverInfoGrayTextColor umbrella.RGBA
+---@field serverKeys table
 ---@field serverList Server[]
 ---@field serverListItem umbrella.RGBA
 ---@field serverListSelected umbrella.RGBA
@@ -119,6 +125,8 @@ function MultiplayerUI.onTextFilterChange(box) end
 ---@param users string
 function MultiplayerUI.ServerPinged(ip, users) end
 
+function MultiplayerUI:addPublicServers(servers) end
+
 ---@param server Server
 function MultiplayerUI:analyzeServerData(server) end
 
@@ -168,6 +176,9 @@ function MultiplayerUI:handleTabNavigateButtonDown(button, joypadData) end
 function MultiplayerUI:initialise() end
 
 function MultiplayerUI:instantiate() end
+
+---@return boolean
+function MultiplayerUI:isInternetTabActive() end
 
 function MultiplayerUI:onChangeFilter() end
 
@@ -246,6 +257,12 @@ function MultiplayerUI:sortServerList(a, b) end
 function MultiplayerUI:updateButtons() end
 
 function MultiplayerUI:updateListSort() end
+
+function MultiplayerUI:updatePingSort() end
+
+function MultiplayerUI:updatePublicServers() end
+
+function MultiplayerUI:updateVisiblePings() end
 
 ---@param x number
 ---@param y number

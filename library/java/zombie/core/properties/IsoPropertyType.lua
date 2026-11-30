@@ -721,6 +721,9 @@ IsoPropertyType.WINDOW_LOCKED = nil
 IsoPropertyType.WINDOW_N = nil
 
 ---@type IsoPropertyType
+IsoPropertyType.WINDOW_SHAPE = nil
+
+---@type IsoPropertyType
 IsoPropertyType.WINDOW_W = nil
 
 ---@type IsoPropertyType

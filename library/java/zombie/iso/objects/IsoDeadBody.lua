@@ -245,6 +245,9 @@ function __IsoDeadBody:isSecondaryHandItem(item) end
 function __IsoDeadBody:isSkeleton() end
 
 ---@return boolean
+function __IsoDeadBody:isSkinRemoved() end
+
+---@return boolean
 function __IsoDeadBody:isZombie() end
 
 ---@param input ByteBuffer

@@ -13,9 +13,7 @@ function __IsoChunk:AddCorpses(wx, wy) end
 
 function __IsoChunk:AddVehicles() end
 
----@param wx integer
----@param wy integer
-function __IsoChunk:Blam(wx, wy) end
+function __IsoChunk:Blam() end
 
 ---@param halfTileBorder boolean
 ---@return boolean
@@ -238,6 +236,9 @@ function __IsoChunk:isAttachmentsDone(i) end
 ---@return boolean
 function __IsoChunk:isAttachmentsDoneFull() end
 
+---@return boolean
+function __IsoChunk:isBlam() end
+
 ---@param i integer
 ---@return boolean
 function __IsoChunk:isBlendingDone(i) end
@@ -355,8 +356,6 @@ function __IsoChunk:setSquare(x, y, z, square) end
 function __IsoChunk:squaresIndexOfLevel(worldSquareZ) end
 
 function __IsoChunk:update() end
-
-function __IsoChunk:updateBuildings() end
 
 ---@param z integer
 function __IsoChunk:updatePhysicsForLevel(z) end

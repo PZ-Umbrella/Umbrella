@@ -12,6 +12,9 @@ ISEnterVehicle.Type = "ISEnterVehicle"
 function ISEnterVehicle:getExtraLogData() end
 
 ---@return boolean
+function ISEnterVehicle:isPlayerNearPosition(positionId) end
+
+---@return boolean
 function ISEnterVehicle:isValid() end
 
 function ISEnterVehicle:perform() end

@@ -190,6 +190,11 @@ function __IsoObject:addChild(child) end
 ---@param amount number
 function __IsoObject:addFluid(fluidType, amount) end
 
+---@param itemKey ItemKey
+---@param randomRotation boolean
+---@return InventoryItem
+function __IsoObject:addItemToObjectSurface(itemKey, randomRotation) end
+
 ---@param item string
 ---@return InventoryItem
 function __IsoObject:addItemToObjectSurface(item) end
@@ -228,6 +233,9 @@ function __IsoObject:canTransferFluidFrom(other) end
 ---@return boolean
 function __IsoObject:canTransferFluidTo(other) end
 
+---@return boolean
+function __IsoObject:canUnplug() end
+
 function __IsoObject:checkAmbientSound() end
 
 function __IsoObject:checkHaveElectricity() end
@@ -250,8 +258,6 @@ function __IsoObject:couldBePoweredByGenerator() end
 function __IsoObject:countAddSheetRope() end
 
 function __IsoObject:createContainersFromSpriteProperties() end
-
-function __IsoObject:createFluidContainersFromSpriteProperties() end
 
 ---@return integer
 function __IsoObject:customHashCode() end
@@ -752,6 +758,9 @@ function __IsoObject:isFloor() end
 ---@return boolean
 function __IsoObject:isFluidInputLocked() end
 
+---@return boolean
+function __IsoObject:isFridgeOrFreezer() end
+
 ---@param localCharacter IsoGameCharacter
 ---@return boolean
 function __IsoObject:isFurnitureOccupied(localCharacter) end
@@ -912,6 +921,9 @@ function __IsoObject:isType(type) end
 ---@param facingDirection GridSquareEdgeFacingDirection
 ---@return boolean
 function __IsoObject:isUnbentObject(facingDirection) end
+
+---@return boolean
+function __IsoObject:isUnplugged() end
 
 ---@return boolean
 function __IsoObject:isUseSnowSprite() end
@@ -1086,32 +1098,6 @@ function __IsoObject:renderObjectPicker(x, y, z, lightInfo) end
 function __IsoObject:renderWallTile(dir, x, y, z, col, bDoAttached, bWallLightingPass, shader, texdModifier) end
 
 ---@param dir IsoDirections
----@param cutawaySelf boolean
----@param cutawayE boolean
----@param cutawayS boolean
----@param cutawaySEX integer
----@param x number
----@param y number
----@param z number
----@param col ColorInfo
----@param shader Shader
----@param texdModifier Consumer<TextureDraw>
-function __IsoObject:renderWallTileDepth(
-	dir,
-	cutawaySelf,
-	cutawayE,
-	cutawayS,
-	cutawaySEX,
-	x,
-	y,
-	z,
-	col,
-	shader,
-	texdModifier
-)
-end
-
----@param dir IsoDirections
 ---@param x number
 ---@param y number
 ---@param z number
@@ -1259,6 +1245,9 @@ function __IsoObject:setHighlighted(playerIndex, highlight) end
 ---@param highlight boolean
 ---@param renderOnce boolean
 function __IsoObject:setHighlighted(playerIndex, highlight, renderOnce) end
+
+---@param unplugged boolean
+function __IsoObject:setIsUnplugged(unplugged) end
 
 ---@param keyId integer
 function __IsoObject:setKeyId(keyId) end

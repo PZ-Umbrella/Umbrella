@@ -114,6 +114,8 @@ function __IsoBuilding:isResidential() end
 ---@return boolean
 function __IsoBuilding:isToxic() end
 
+function __IsoBuilding:removeZombies() end
+
 ---@param b boolean
 function __IsoBuilding:setAllExplored(b) end
 
@@ -123,6 +125,8 @@ function __IsoBuilding:setAllExplored(b, exception) end
 
 ---@param isToxic boolean
 function __IsoBuilding:setToxic(isToxic) end
+
+function __IsoBuilding:turnOffLightsAndUnplug() end
 
 function __IsoBuilding:update() end
 

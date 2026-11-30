@@ -65,6 +65,9 @@ function __Item:getAimReleaseSound() end
 ---@return AmmoType
 function __Item:getAmmoType() end
 
+---@return string
+function __Item:getAttachSound() end
+
 ---@return number
 function __Item:getB() end
 
@@ -88,6 +91,9 @@ function __Item:getBulletHitArmourSound() end
 
 ---@return string
 function __Item:getBulletOutSound() end
+
+---@return string
+function __Item:getChamberRoundType() end
 
 ---@return integer
 function __Item:getChanceToFall() end
@@ -146,6 +152,9 @@ function __Item:getDaysFresh() end
 
 ---@return integer # the DaysTotallyRotten
 function __Item:getDaysTotallyRotten() end
+
+---@return string
+function __Item:getDetachSound() end
 
 ---@return string
 function __Item:getDigType() end

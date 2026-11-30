@@ -14,8 +14,6 @@ function __DesignationZoneAnimal:addFoodOnGround(item) end
 
 function __DesignationZoneAnimal:check() end
 
-function __DesignationZoneAnimal:createSurroundingFence() end
-
 ---@param hours integer
 function __DesignationZoneAnimal:doMeta(hours) end
 

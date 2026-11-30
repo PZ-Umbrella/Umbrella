@@ -113,16 +113,9 @@ function RainManager.SetPlayerLocation(playerIndex, PlayerCurrentSquare) end
 ---@param cell IsoCell
 ---@param gridSquare IsoGridSquare
 ---@param CanSee boolean
-function RainManager.StartRainSplash(cell, gridSquare, CanSee) end
-
----@param cell IsoCell
----@param gridSquare IsoGridSquare
----@param CanSee boolean
 function RainManager.StartRaindrop(cell, gridSquare, CanSee) end
 
 function RainManager.Update() end
-
-function RainManager.UpdateServer() end
 
 ---@return number
 function RainManager.getRainIntensity() end
@@ -141,8 +134,6 @@ function RainManager.setRandRainMax(pRandRainMax) end
 
 ---@param pRandRainMin integer
 function RainManager.setRandRainMin(pRandRainMin) end
-
-function RainManager.startRaining() end
 
 function RainManager.stopRaining() end
 
