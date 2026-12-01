@@ -688,27 +688,27 @@ Events.OnDistributionMerge = {
 	Remove = function(callback) end,
 }
 
----cursor - The build cursor object the player is dragging.<br>bRender - Whether the preview should be rendered.<br>x - World X co-ordinate of the square the build cursor is over.<br>y - World Y co-ordinate of the square the build cursor is over.<br>z - World Z co-ordinate of the square the build cursor is over.<br>square - The square the build cursor is over.<br>
----@alias Callback_OnDoTileBuilding2 fun(cursor:ISBuildingObject,bRender:boolean,x:integer,y:integer,z:integer,square:IsoGridSquare | nil)
+---cursor - The cursor object the player is dragging.<br>bRender - Whether the preview should be rendered.<br>x - World X co-ordinate of the square the build cursor is over.<br>y - World Y co-ordinate of the square the build cursor is over.<br>z - World Z co-ordinate of the square the build cursor is over.<br>
+---@alias Callback_OnDoTileBuilding_Joypad fun(cursor:ISBuildingObject,bRender:boolean,x:integer,y:integer,z:integer)
 
----(Client) OnDoTileBuilding2: Triggered every tick while the local mouse and keyboard player has a build cursor (or other drag).
----<br><br>cursor - The build cursor object the player is dragging.<br>bRender - Whether the preview should be rendered.<br>x - World X co-ordinate of the square the build cursor is over.<br>y - World Y co-ordinate of the square the build cursor is over.<br>z - World Z co-ordinate of the square the build cursor is over.<br>square - The square the build cursor is over.<br>
-Events.OnDoTileBuilding2 = {
-	---@param callback Callback_OnDoTileBuilding2
+---(Client) OnDoTileBuilding_Joypad: Triggered every tick while a controller player has a build cursor (or other drag).
+---<br><br>cursor - The cursor object the player is dragging.<br>bRender - Whether the preview should be rendered.<br>x - World X co-ordinate of the square the build cursor is over.<br>y - World Y co-ordinate of the square the build cursor is over.<br>z - World Z co-ordinate of the square the build cursor is over.<br>
+Events.OnDoTileBuilding_Joypad = {
+	---@param callback Callback_OnDoTileBuilding_Joypad
 	Add = function(callback) end,
-	---@param callback Callback_OnDoTileBuilding2
+	---@param callback Callback_OnDoTileBuilding_Joypad
 	Remove = function(callback) end,
 }
 
----cursor - The cursor object the player is dragging.<br>bRender - Whether the preview should be rendered.<br>x - World X co-ordinate of the square the build cursor is over.<br>y - World Y co-ordinate of the square the build cursor is over.<br>z - World Z co-ordinate of the square the build cursor is over.<br>
----@alias Callback_OnDoTileBuilding3 fun(cursor:ISBuildingObject,bRender:boolean,x:integer,y:integer,z:integer)
+---cursor - The build cursor object the player is dragging.<br>bRender - Whether the preview should be rendered.<br>x - World X co-ordinate of the square the build cursor is over.<br>y - World Y co-ordinate of the square the build cursor is over.<br>z - World Z co-ordinate of the square the build cursor is over.<br>square - The square the build cursor is over.<br>
+---@alias Callback_OnDoTileBuilding_Keyboard fun(cursor:ISBuildingObject,bRender:boolean,x:integer,y:integer,z:integer,square:IsoGridSquare | nil)
 
----(Client) OnDoTileBuilding3: Triggered every tick while a controller player has a build cursor (or other drag).
----<br><br>cursor - The cursor object the player is dragging.<br>bRender - Whether the preview should be rendered.<br>x - World X co-ordinate of the square the build cursor is over.<br>y - World Y co-ordinate of the square the build cursor is over.<br>z - World Z co-ordinate of the square the build cursor is over.<br>
-Events.OnDoTileBuilding3 = {
-	---@param callback Callback_OnDoTileBuilding3
+---(Client) OnDoTileBuilding_Keyboard: Triggered every tick while the local mouse and keyboard player has a build cursor (or other drag).
+---<br><br>cursor - The build cursor object the player is dragging.<br>bRender - Whether the preview should be rendered.<br>x - World X co-ordinate of the square the build cursor is over.<br>y - World Y co-ordinate of the square the build cursor is over.<br>z - World Z co-ordinate of the square the build cursor is over.<br>square - The square the build cursor is over.<br>
+Events.OnDoTileBuilding_Keyboard = {
+	---@param callback Callback_OnDoTileBuilding_Keyboard
 	Add = function(callback) end,
-	---@param callback Callback_OnDoTileBuilding3
+	---@param callback Callback_OnDoTileBuilding_Keyboard
 	Remove = function(callback) end,
 }
 
@@ -1051,7 +1051,7 @@ Events.OnInitWorld = {
 ---
 ---@alias Callback_OnItemFound fun(player:IsoPlayer,itemType:string,distanceTraveled:number)
 
----OnItemFound:
+---OnItemFound: Fires when a player finds an item icon while in search mode.
 ---<br><br>
 Events.OnItemFound = {
 	---@param callback Callback_OnItemFound
