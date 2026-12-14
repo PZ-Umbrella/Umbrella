@@ -2482,6 +2482,10 @@ function sendCorpse(body) end
 ---@param player IsoPlayer
 function sendDamage(player) end
 
+---@param container ItemContainer
+---@param item InventoryItem
+function sendDebugRemoveItemFromContainer(container, item) end
+
 ---@param square IsoGridSquare
 ---@param type integer
 ---@param name string

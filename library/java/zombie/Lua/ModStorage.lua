@@ -37,17 +37,6 @@ function __ModStorage:writer(name) end
 
 ModStorage = {}
 
----@param modId string
----@return ModStorage
-function ModStorage.forMod(modId) end
-
----@return ModStorage
-function ModStorage.resolve() end
-
----@param requestedModId string
----@return ModStorage
-function ModStorage.resolve(requestedModId) end
-
 ---@type Class<ModStorage>
 ModStorage.class = nil
 
